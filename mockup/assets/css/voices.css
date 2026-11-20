@@ -1,0 +1,25 @@
+.voices { background:#ede7dc; color:#143537; padding:clamp(40px,6vw,80px) 0; overflow:hidden }
+.voices-heading { max-width:1200px; width:90%; margin:0 auto 26px; display:flex; align-items:center; justify-content:space-between; gap:12px }
+.voices-heading h2 { margin:0 0 6px }
+.voices-heading p { color:#465e60 }
+.voices-toggle { color:inherit; border:1px solid #839994; background:transparent; border-radius:30px; padding:9px 16px; font:inherit; cursor:pointer; white-space:nowrap }
+.voices-row { direction:ltr; overflow:hidden; max-width:1300px; margin:auto; mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent) }
+.voices-row + .voices-row { margin-top:14px }
+.voices-track,.voices-group { display:flex; width:max-content }
+.voices-group { gap:14px; padding-right:14px }
+.voices-group article { width:clamp(285px,32vw,440px); padding:20px 24px; border:1px solid #d4d8cc; background:#fffaf1; border-radius:20px; display:grid; grid-template-columns:48px 1fr; gap:10px 14px; align-content:start; align-items:center }
+.voices-group img { width:48px; height:48px; object-fit:cover; border-radius:50% }
+.voices-group h3 { font-size:1.1rem; margin:0 }
+.voices-group p { grid-column:1/-1; line-height:1.8; margin:0 }
+@keyframes voices-glide { to { transform:translateX(-50%) } }
+.voices-track { animation:voices-glide 28s linear infinite }
+.voices-row:nth-child(2) .voices-track { animation-direction:reverse; animation-delay:-17s }
+.voices.is-paused .voices-track { animation-play-state:paused }
+
+
+[data-page="about"] .voices-heading h2 { font-size:clamp(30px,4vw,58px); line-height:1.35 }
+[data-page="about"] .voices-heading a { color:#813554; font-weight:600 }
+[data-page="about"] .voices-group img { border:2px solid #e3d6c6 }
+[data-page="about"] .voices-row:nth-child(2) article { background:#f3f6ee }
+.participant-avatar { position:relative; display:grid; place-items:center; width:48px; height:48px; border-radius:50%; background:#d9e5da; color:#234342; font-weight:700 }
+.participant-avatar img { position:absolute; inset:0; object-fit:cover }

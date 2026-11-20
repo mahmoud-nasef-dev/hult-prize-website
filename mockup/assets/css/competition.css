@@ -1,0 +1,159 @@
+body[data-page="competition"] {
+  --canvas:#f4eee5; --ink:#152d30; --muted:#485e60; --card:#fbf7f1;
+  --line:#c7cfc4; --primary:#a31b60; --header-bg:#12272a;
+  padding-bottom:0;
+}
+[data-theme="dark"] body[data-page="competition"] {
+  --canvas:#142d30; --card:#193639; --ink:#fff7ed; --muted:#c2d1cb; --line:#486566; --primary:#ffabc9;
+}
+main { max-width:none }
+main section { padding:clamp(44px,6vw,92px) max(6vw,calc((100vw - 1320px)/2)); scroll-margin-top:85px }
+main h2 { font-size:clamp(30px,3vw,49px); line-height:1.35; margin-bottom:26px }
+.competition-hero {
+  display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:6%;
+  background:#112a2d; color:#fff7ed; overflow:hidden;
+}
+.home-link { color:#c1d7d1; font-size:.88rem; text-decoration:none }
+.hero-intro h1 { font-size:clamp(44px,5.4vw,88px); line-height:1.22; margin:20px 0 16px }
+.hero-intro em { color:#ff95c3; font-style:normal }
+.hero-intro p { max-width:43ch; line-height:1.9; color:#dfebe5; font-size:clamp(1rem,1.3vw,1.18rem) }
+.competition-hero figure { position:relative; border-radius:42% 42% 16px 16px; overflow:hidden; aspect-ratio:1.17; background:#254849; box-shadow:-9px 10px 0 #365858 }
+.competition-hero img,.journey-photo img { width:100%; height:100%; object-fit:cover }
+#comp-action a { display:inline-block; padding:11px 24px; border-radius:32px; margin:24px 0 14px; background:#fa9cc5; color:#361327; font-weight:700; text-decoration:none }
+#comp-action a:hover { background:#ffc6df }
+#comp-status .chip { background:transparent; color:#ede4d7; border:0; padding-inline:0 }
+.participation dl { display:grid; grid-template-columns:.8fr 1.1fr 1.1fr; gap:24px; margin:0 0 24px }
+.participation dl div { padding:20px 0; border-block-start:2px solid var(--line) }
+.participation dt { color:var(--muted); font-weight:600 }
+.participation dd { margin-top:8px; font-size:clamp(18px,1.65vw,25px); line-height:1.55 }
+.participation dl div:first-child dd { color:var(--primary); font-size:2rem; font-weight:bold }
+.journey,.questions { display:grid; grid-template-columns:.85fr 1.15fr; gap:8%; align-items:start }
+.journey { background:#19393b; color:#fff6e9 }
+.journey-photo { overflow:hidden; border-radius:18px; align-self:stretch; position:relative }
+.journey-photo img { position:absolute; inset:0 }
+.journey .step { padding-bottom:22px }
+.journey .step-num { background:#335253; color:#ffd1e4 }
+.journey .step-body h3 { font-size:1.2rem }
+.journey .step-body p { color:#d5e0dc; font-size:1rem }
+.journey .step-link { color:#ffaacf }
+.questions .faq { border-width:0 0 1px; border-radius:0; background:transparent }
+.questions summary { font-size:1.1rem; padding:18px 0 }
+.questions .answer { font-size:1rem }
+.site-footer { background:#102629; margin-top:0 }
+@media(max-width:740px) {
+  .competition-hero,.journey,.questions { grid-template-columns:1fr; gap:25px }
+  .competition-hero figure { aspect-ratio:1.95; border-radius:70px 12px 12px 12px }
+  .participation dl { grid-template-columns:1fr; gap:0 }
+  .participation dl div { padding:14px 0 }
+  .journey-photo { aspect-ratio:2.1 }
+}
+@media(prefers-reduced-motion:no-preference) {
+  #comp-action a,.competition-hero img { transition:transform .25s ease }
+  #comp-action a:hover { transform:translateY(-2px) }
+  .competition-hero figure:hover img { transform:scale(1.025) }
+}
+.campus-footer { background:#102629 }
+.campus-footer a { color:inherit }
+
+
+/* Competition campaign artwork */
+.competition-hero {
+  background:radial-gradient(ellipse at 12% 18%,#425751 0,transparent 47%),
+    radial-gradient(ellipse at 83% 110%,#403744 0,transparent 52%),#102b30;
+}
+.competition-hero .pitch-poster {
+  border-radius:8px 64px 8px 8px; aspect-ratio:1.2; isolation:isolate;
+  border:1px solid #91aaa47a; box-shadow:-9px 10px 0 #d4aba4,0 20px 46px #051e2352;
+}
+.pitch-poster::after {
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(0deg,#0c252f65,transparent 40%);
+}
+.competition-hero .poster-mark {
+  position:absolute; inset:auto auto 18px 18px; width:clamp(44px,5vw,66px); height:auto;
+  z-index:1; border-radius:12px; box-shadow:0 4px 20px #12242d59;
+}
+.competition-hero figure:hover .poster-mark { transform:none }
+.journey { background:radial-gradient(ellipse at 85% 10%,#34524e,transparent 56%),#173538 }
+.pitch-sketch {
+  margin:0; display:grid; place-items:center; padding:clamp(26px,4vw,56px);
+  border-radius:22px; align-self:center; background-color:#cadacb;
+  background-image:radial-gradient(#78978b 1px,transparent 1px); background-size:13px 13px;
+}
+.sketch-paper {
+  position:relative; width:min(100%,360px); padding:clamp(23px,4vw,46px); color:#193635;
+  background:#fff4de; transform:rotate(-2deg); box-shadow:7px 9px 0 #c7aead,0 12px 26px #24484035;
+}
+.sketch-paper::before {
+  content:""; position:absolute; top:-9px; left:38%; width:26%; height:20px;
+  background:#eb94b9d9; transform:rotate(4deg);
+}
+.sketch-paper img { border-radius:8px }
+.sketch-paper h3 { font-size:clamp(24px,2.5vw,37px); margin:14px 0 9px }
+.sketch-paper ol { list-style-position:inside; list-style-type:arabic-indic; line-height:2.5 }
+.sketch-paper li { border-bottom:1px solid #c8c9af }
+.sketch-paper li::marker { color:#9a2d60 }
+@media(prefers-reduced-motion:no-preference) {
+  @keyframes poster-arrives { from { opacity:.4; transform:translateY(14px) rotate(-1deg) } }
+  .pitch-poster { animation:poster-arrives .65s ease-out backwards }
+  .sketch-paper { transition:transform .28s ease-out }
+  @media(hover:hover) { .pitch-sketch:hover .sketch-paper { transform:rotate(0deg) translateY(-4px) } }
+}
+.questions .answer p + p { margin-top:.75em }
+
+/* فيديو تعريفي — بنفس أسلوب hultprize.org */
+.comp-film { text-align:center }
+.comp-film h2 { margin-bottom:10px }
+.comp-film .film-lead { color:var(--muted); max-width:56ch; margin:0 auto 6px; line-height:1.9 }
+.comp-film .film-frame {
+  width:min(1080px,100%); margin:30px auto 18px;
+  aspect-ratio:16/9; border-radius:18px; overflow:hidden;
+  border:1px solid var(--line); background:#000;
+  box-shadow:0 30px 70px -35px rgba(0,0,0,.65);
+}
+.comp-film .film-frame iframe { width:100%; height:100%; border:0; display:block }
+.comp-film .film-source { color:var(--primary); font-weight:600; text-decoration:none; font-size:.95rem }
+.comp-film .film-source:hover { text-decoration:underline }
+@media(max-width:740px){ .comp-film .film-frame { border-radius:12px } }
+
+/* المشغّل المحلي للفيديو الرسمي (assets/media/hult-challenge.mp4) */
+.film-local{ position:relative }
+.film-local video{ width:100%; height:100%; display:block; object-fit:cover; background:#000 }
+
+/* غلاف الفيديو — براند الموقع فوق البوستر، بيختفي أول ما الفيديو يشتغل */
+.film-cover{
+  position:absolute; inset:0; z-index:2;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:18px; text-align:center;
+  background:linear-gradient(0deg, rgba(9,23,25,.9), rgba(9,23,25,.42) 46%, rgba(17,42,45,.25));
+  transition:opacity .45s ease, visibility 0s .45s;
+}
+.film-cover.is-playing{ opacity:0; visibility:hidden; pointer-events:none; transition:opacity .45s ease, visibility 0s .45s }
+.film-cover-mark{
+  display:grid; place-items:center; width:64px; height:64px;
+  background:#fff; border-radius:16px;
+  box-shadow:0 10px 26px -10px rgba(0,0,0,.6);
+}
+.film-cover-mark img{ border-radius:12px; display:block }
+.film-cover-play{
+  width:clamp(70px,8vw,94px); aspect-ratio:1; border-radius:50%;
+  background:#ba065c; color:#fff; border:none; cursor:pointer;
+  display:grid; place-items:center; padding-inline-start:5px;
+  box-shadow:0 16px 38px -12px rgba(0,0,0,.6), 0 0 0 10px rgba(186,6,92,.24);
+  transition:scale .3s cubic-bezier(.2,.7,.2,1), background-color .3s ease, box-shadow .3s ease;
+  font:inherit;
+}
+.film-cover-play:is(:hover,:focus-visible){
+  scale:1.12; background:#d20b6a;
+  box-shadow:0 20px 44px -12px rgba(0,0,0,.65), 0 0 0 16px rgba(186,6,92,.15);
+}
+.film-cover-play:active{ scale:1.04 }
+.film-cover-title{
+  color:#fff7ed; font-weight:700; font-size:clamp(.95rem,1.3vw,1.15rem);
+  text-shadow:0 2px 14px rgba(0,0,0,.55); padding-inline:16px;
+}
+.film-cover-time{
+  position:absolute; bottom:56px; inset-inline-start:18px;
+  color:#fff; font:600 12px/1 Arial,sans-serif;
+  background:rgba(9,23,25,.72); border-radius:6px; padding:5px 8px;
+}

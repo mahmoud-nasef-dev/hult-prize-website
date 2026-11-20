@@ -1,0 +1,306 @@
+/* ============================================================
+   طبقة الموشن — EF Hult Prize
+   ============================================================
+   قواعد إضافية بالكامل: مفيش سطر هنا بيعدّل تصميم الموقع الأصلي.
+   كل حاجة مشروطة بـ html.m-motion (بتتحط من motion.js فقط)،
+   وبتتعطل تلقائيًا مع prefers-reduced-motion.
+   ============================================================ */
+
+/* ===== 1) شريط تقدم القراءة أعلى الصفحة ===== */
+.m-motion .m-progress{
+  position:fixed; top:0; inset-inline:0; height:3px; z-index:80;
+  pointer-events:none; transform:scaleX(0); transform-origin:100% 50%;
+  background:linear-gradient(90deg,#ff67b6,#ba065c 55%,#2f6b6b);
+}
+.m-motion[dir="ltr"] .m-progress{transform-origin:0 50%}
+
+/* ===== 2) الهيدر بيرفع ظله لما تنزل ===== */
+.m-motion .site-header.m-scrolled{box-shadow:0 10px 30px -14px rgba(0,0,0,.5)}
+
+/* ===== 3) ظهور تدريجي عند التمرير =====
+   بنستخدم translate (خاصية مستقلة) بدل transform
+   عشان تتألف مع أي transform موجود وما تكسرهش. */
+.m-motion .m-reveal{
+  opacity:0; translate:var(--reveal-x,0px) 32px;
+  transition:opacity .85s cubic-bezier(.22,.61,.21,1) var(--m-d,0s),
+             translate .85s cubic-bezier(.22,.61,.21,1) var(--m-d,0s);
+}
+.m-motion .m-reveal.m-in{opacity:1; translate:0 0}
+.m-motion .m-reveal.m-instant{transition:none}
+
+/* ===== 4) هالات ضوء بتتنفس في الهيرو ===== */
+.m-motion .hero .m-orbs{
+  position:absolute; inset:0; z-index:-1;
+  overflow:hidden; pointer-events:none;
+}
+.m-motion .hero .m-orb{
+  position:absolute; border-radius:50%;
+  filter:blur(70px); will-change:transform;
+}
+.m-motion .m-orb-a{
+  width:min(46vw,460px); aspect-ratio:1;
+  inset-inline-end:-8%; top:-22%; opacity:.3;
+  background:radial-gradient(circle at 35% 35%, #ff67b6, transparent 68%);
+  animation:m-orb-a 17s ease-in-out infinite alternate;
+}
+.m-motion .m-orb-b{
+  width:min(38vw,380px); aspect-ratio:1;
+  inset-inline-start:-10%; bottom:-18%; opacity:.35;
+  background:radial-gradient(circle at 60% 40%, #3fae9c, transparent 70%);
+  animation:m-orb-b 21s ease-in-out infinite alternate;
+}
+@keyframes m-orb-a{
+  from{transform:translate3d(0,0,0) scale(1); opacity:.26}
+  to{transform:translate3d(-7%,9%,0) scale(1.18); opacity:.48}
+}
+@keyframes m-orb-b{
+  from{transform:translate3d(0,0,0) scale(1.1); opacity:.38}
+  to{transform:translate3d(8%,-7%,0) scale(.95); opacity:.2}
+}
+
+/* ===== 5) براللاكس ناعم لخلفية الهيرو =====
+   الحركة لتحت أبطأ من الصفحة → إحساس عمق، والفراغ بيتقص مع overflow:hidden */
+.m-motion .hero .back{
+  transform:translate3d(0, var(--m-par, 0px), 0) scale(1.03);
+  will-change:transform;
+}
+
+/* ===== 6) لمعان يمر على الأزرار الأساسية عند المرور ===== */
+.m-motion .actions a.primary,
+.m-motion .stage .textlink,
+.m-motion .btn-primary,
+.m-motion .card .btn-card.primary,
+.m-motion .mini-btn:not(.ghost),
+.m-motion .about-action,
+.m-motion #comp-action a{
+  position:relative; overflow:hidden;
+}
+.m-motion .actions a.primary::after,
+.m-motion .stage .textlink::after,
+.m-motion .btn-primary::after,
+.m-motion .card .btn-card.primary::after,
+.m-motion .mini-btn:not(.ghost)::after,
+.m-motion .about-action::after,
+.m-motion #comp-action a::after{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(115deg, transparent 32%, rgba(255,255,255,.32) 50%, transparent 68%);
+  background-size:230% 100%;
+  background-position:130% 0;
+  transition:background-position .8s cubic-bezier(.2,.7,.2,1);
+}
+.m-motion .actions a.primary:is(:hover,:focus-visible)::after,
+.m-motion .stage .textlink:is(:hover,:focus-visible)::after,
+.m-motion .btn-primary:is(:hover,:focus-visible)::after,
+.m-motion .card .btn-card.primary:is(:hover,:focus-visible)::after,
+.m-motion .mini-btn:not(.ghost):is(:hover,:focus-visible)::after,
+.m-motion .about-action:is(:hover,:focus-visible)::after,
+.m-motion #comp-action a:is(:hover,:focus-visible)::after{
+  background-position:-30% 0;
+}
+
+/* ===== 7) الكروت بترفع بنعومة لما توجهها ===== */
+.m-motion .card,
+.m-motion .department{
+  transition:translate .4s cubic-bezier(.2,.7,.2,1),
+             box-shadow .4s cubic-bezier(.2,.7,.2,1);
+}
+.m-motion .card:is(:hover,:focus-within){
+  translate:0 -5px;
+  box-shadow:0 18px 40px -22px rgba(15,23,42,.4);
+}
+.m-motion .department:is(:hover,:focus-visible){translate:0 -5px}
+
+/* ============================================================
+   طبقة الحياة — إحساس إن الموقع بيحس بالماوس
+   (إضافية بالكامل، بتشتغل مع html.m-motion فقط)
+   ============================================================ */
+
+/* ===== 8) لمعة بتتابع الماوس على الكروت ===== */
+.m-motion .m-spot{position:relative}
+.m-motion .m-spot::before{
+  content:""; position:absolute; inset:0; z-index:0;
+  border-radius:inherit; pointer-events:none;
+  opacity:0; transition:opacity .5s ease;
+  background:radial-gradient(230px circle at var(--mx,50%) var(--my,50%),
+             rgba(255,157,205,.13), transparent 68%);
+}
+.m-motion .m-spot:is(:hover,:focus-within)::before{opacity:1}
+
+/* ===== 9) الأيقونات تنبض لما توجه الكروت ===== */
+.m-motion .ico{display:inline-block; transform-origin:center}
+.m-motion :is(.card,.event-card,.event-hero,.detail-hero):is(:hover,:focus-within) .ico{
+  animation:m-boing .55s cubic-bezier(.2,.7,.2,1);
+}
+
+/* دايرة السهم في طرق المشاركة: نبضة قبل الانزلاق الموجود */
+.m-motion .route-photo:is(:hover,:focus-visible) .route-link b{animation:m-pop .5s cubic-bezier(.2,.7,.2,1)}
+
+/* سهم كروت الأقسام: تكبير بسيط فوق الحركة الموجودة */
+.m-motion .department:is(:hover,:focus-visible) .department-copy b{transform:translateX(-4px) scale(1.12)}
+
+/* علامة +/− في الأسئلة: ميل لطيف لحد ما تفتح */
+.m-motion .stage .faq details:not([open]) summary:is(:hover,:focus-visible)::after{transform:rotate(8deg) scale(1.22)}
+
+/* أسهم ونقاط جاليري الهيرو */
+.m-motion .hero-controls .hero-arrow:is(:hover,:focus-visible){animation:m-wiggle .45s cubic-bezier(.2,.7,.2,1)}
+.m-motion .hero-dot{transition:transform .25s ease, background-color .25s ease}
+.m-motion .hero-dot:is(:hover,:focus-visible){transform:scale(1.4)}
+.m-motion .hero-dot[aria-current="true"]{animation:m-dot-pulse 2.4s ease-in-out infinite}
+
+/* بادج التاريخ في كروت الفعاليات */
+.m-motion .date-badge{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.m-motion .card:is(:hover,:focus-within) .date-badge{transform:rotate(-4deg) scale(1.06)}
+
+/* أيقونات السوشيال في الفوتر: نبضة مع الرفع الموجود */
+.m-motion .footer-socials a:is(:hover,:focus-visible) svg{animation:m-pop .45s ease; transform-origin:center}
+
+/* روابط القائمة العلوية: ترتفع شوية لما توجهها */
+.m-motion header nav a,
+.m-motion .menu-panel a{transition:translate .25s cubic-bezier(.2,.7,.2,1), color .2s ease, background-color .2s ease}
+.m-motion header nav a:is(:hover,:focus-visible),
+.m-motion .menu-panel a:is(:hover,:focus-visible){translate:0 -2px}
+
+@keyframes m-boing{
+  0%{transform:scale(1) rotate(0)}
+  35%{transform:scale(1.28) rotate(-8deg)}
+  65%{transform:scale(.94) rotate(5deg)}
+  100%{transform:none}
+}
+@keyframes m-pop{
+  0%{transform:scale(1)}
+  40%{transform:scale(1.22)}
+  100%{transform:scale(1)}
+}
+@keyframes m-wiggle{
+  0%,100%{transform:none}
+  25%{transform:translateX(2px) rotate(7deg)}
+  60%{transform:translateX(-2px) rotate(-6deg)}
+}
+@keyframes m-dot-pulse{
+  0%,100%{transform:scale(1.25)}
+  50%{transform:scale(1.38)}
+}
+
+/* ===== 10) كروت «بعدون المشاركين»: نفس الإحساس =====
+   الكارت بيكبر مع الماوس، والشريط بيقف مؤقتًا عشان الكارت يفضل تحت الماوس */
+.m-motion .voices-group article{
+  transition:scale .3s cubic-bezier(.2,.7,.2,1),
+             border-color .3s ease, box-shadow .3s ease;
+}
+.m-motion .voices-group article:is(:hover,:focus-within){
+  scale:1.035;
+  border-color:#ef9dc3;
+  box-shadow:0 16px 34px -20px rgba(20,53,55,.45);
+}
+.m-motion .voices-group article:is(:hover,:focus-within) img{
+  transform:scale(1.14) rotate(3deg);
+}
+.m-motion .voices-group img{transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.m-motion .voices-row:is(:hover,:focus-within) .voices-track{animation-play-state:paused}
+
+/* زر التبديل في رأس القسم بيكبر مع الهوفر */
+.m-motion .voices-toggle{transition:scale .25s ease, border-color .25s ease}
+.m-motion .voices-toggle:is(:hover,:focus-visible){scale:1.06; border-color:#ef9dc3}
+
+/* ===== تفضيل الحركة =====
+   الحركة شغالة افتراضيًا للكل، والتحكم فيها عبر زر "الحركة" في الفوتر
+   (بيتحفظ لكل زائر في localStorage). مفيش قاعدة reduce هنا —
+   لأن المنطق بيتحكم فيه من motion.js عبر html.m-motion. */
+
+
+.m-motion :is(.about-portrait,.event-photo,.faq-photo,.pitch-poster) { --reveal-x:-14px }
+.m-motion .m-reveal:focus-within { opacity:1; translate:0 0; transition:none }
+
+/* Responsive feedback for cards and actions — الحركة هنا مربوطة بـhtml.m-motion
+   (بيتحكم فيها motion.js + زرار الحركة) مش بإعداد نظام الزائر */
+@media (hover:hover) {
+  :is(.event-photo,.route-photo,.department-photo,.about-portrait,.pitch-poster,.faq-photo,.events-opening figure) { overflow:hidden }
+  :is(.event-photo,.route-photo,.department-photo,.about-portrait,.pitch-poster,.faq-photo,.events-opening figure) img {
+    transition:scale .55s cubic-bezier(.2,.7,.2,1),filter .55s ease;
+  }
+  :is(.events:hover,.events:focus-within) .event-photo img,
+  .route-photo:is(:hover,:focus-visible) img,
+  .department:is(:hover,:focus-visible) .department-photo img,
+  .about-portrait:hover img,
+  .faq-photo:is(:hover,:focus-visible) img,.pitch-poster:hover img,
+  .events-opening:hover img { scale:1.055; filter:brightness(1.08) }
+  :is(.actions a,.textlink,.about-action,#comp-action a,.btn,.btn-card,.mini-btn) {
+    transition:scale .25s ease,box-shadow .25s ease,background-color .25s ease;
+  }
+  :is(.actions a,.textlink,.about-action,#comp-action a,.btn,.btn-card,.mini-btn):is(:hover,:focus-visible) {
+    scale:1.045; box-shadow:0 10px 24px #081c2540;
+  }
+  :is(.route-photo,.department,.card-link) {
+    transition:scale .3s ease,box-shadow .3s ease,border-color .3s ease;
+  }
+  :is(.route-photo,.department,.card-link):is(:hover,:focus-visible) {
+    scale:1.012; box-shadow:0 15px 30px #071c1e38;
+  }
+  :is(.actions a span,.route-link b,.department-copy b,.about-paths i) {
+    display:inline-block; transition:transform .25s ease;
+  }
+  :is(.actions a:is(:hover,:focus-visible) > span,.route-photo:is(:hover,:focus-visible) .route-link b,.department:is(:hover,:focus-visible) .department-copy b,.about-paths a:is(:hover,:focus-visible) i) { transform:translateX(-4px) }
+  html[lang="en"] :is(.actions a:is(:hover,:focus-visible) > span,.route-photo:is(:hover,:focus-visible) .route-link b,.department:is(:hover,:focus-visible) .department-copy b,.about-paths a:is(:hover,:focus-visible) i) { transform:translateX(4px) }
+}
+
+/* Action buttons and hover feedback */
+:is(.textlink,.about-action,#comp-action a,.btn,.btn-card,.mini-btn,.actions a) {
+  display:inline-flex; align-items:center; justify-content:center; gap:12px;
+}
+:is(.textlink,.about-action,#comp-action a,.btn,.btn-card,.mini-btn)::before {
+  content:"←"; display:inline-grid; place-items:center; flex:none;
+  width:1.8em; height:1.8em; border-radius:50%;
+  background:currentColor; color:inherit;
+  background:rgba(150,80,110,.16);
+  font:600 1em/1 Arial,sans-serif;
+  transition:transform .3s ease,background-color .3s ease;
+}
+html[lang="en"] :is(.textlink,.about-action,#comp-action a,.btn,.btn-card,.mini-btn)::before { content:"→" }
+:is(.textlink,.about-action,#comp-action a,.btn,.btn-card,.mini-btn):is(:hover,:focus-visible)::before { transform:translateX(-4px); background:rgba(150,80,110,.27) }
+html[lang="en"] :is(.textlink,.about-action,#comp-action a,.btn,.btn-card,.mini-btn):is(:hover,:focus-visible)::before { transform:translateX(4px) }
+
+@media (hover:hover) {
+  .stage .events { transition:transform .4s ease,box-shadow .4s ease,border-color .4s ease }
+  .stage .events:hover,.stage .events:focus-within { transform:scale(1.018); box-shadow:0 22px 45px #061b1f55; border-color:#f2a8c8 }
+  .event-photo img { transition:scale .55s ease,filter .55s ease }
+  .stage .events:hover .event-photo img,.stage .events:focus-within .event-photo img { scale:1.09; filter:brightness(1.12) }
+  :is(.textlink,.about-action,#comp-action a,.btn,.btn-card,.mini-btn,.actions a) { transition:transform .25s ease,box-shadow .25s ease }
+  :is(.textlink,.about-action,#comp-action a,.btn,.btn-card,.mini-btn,.actions a):is(:hover,:focus-visible) { transform:translateY(-3px) scale(1.04); box-shadow:0 9px 22px #061b1f55 }
+}
+
+/* ===== 11) شعار الجامعة وروابطه — نفس الإحساس ===== */
+/* الخاتم الكبير في صفحة «إحنا مين؟» */
+.m-motion .campus-seal{
+  transition:scale .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease;
+}
+.m-motion .campus-seal:is(:hover,:focus-visible){
+  scale:1.06;
+  box-shadow:0 18px 40px -18px rgba(0,0,0,.5);
+}
+.m-motion .campus-seal img{
+  transition:transform .5s cubic-bezier(.2,.7,.2,1);
+}
+.m-motion .campus-seal:is(:hover,:focus-visible) img{
+  transform:rotate(8deg) scale(1.06);
+}
+
+/* رابط «اكتشف الجامعة ↗» */
+.m-motion .about-campus p + a{ transition:scale .25s ease; }
+.m-motion .about-campus p + a:is(:hover,:focus-visible){ scale:1.06; }
+.m-motion .about-campus p + a span{
+  display:inline-block;
+  transition:transform .25s cubic-bezier(.2,.7,.2,1);
+}
+.m-motion .about-campus p + a:is(:hover,:focus-visible) span{
+  transform:translate(2px,-2px) scale(1.18);
+}
+
+/* لوجو الهيدر في كل الصفحات */
+.m-motion header .identity img,
+.m-motion .site-header .logo{
+  transition:transform .35s cubic-bezier(.2,.7,.2,1);
+}
+.m-motion header .identity:is(:hover,:focus-visible) img,
+.m-motion .site-header a:is(:hover,:focus-visible) .logo{
+  transform:scale(1.12) rotate(-4deg);
+}

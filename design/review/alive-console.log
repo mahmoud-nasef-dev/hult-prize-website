@@ -1,0 +1,4 @@
+[29884:4300:1120/160631.006:INFO:components\enterprise\browser\controller\chrome_browser_cloud_management_controller.cc:247] No machine level policy manager exists.
+[29884:3036:1120/160631.092:ERROR:chrome\browser\extensions\external_registry_loader_win.cc:147] Missing value path for key Software\Google\Chrome\Extensions\dngcpimnedloihjnnfngkgjoidhnaolf.
+[29884:3036:1120/160631.092:ERROR:chrome\browser\extensions\external_registry_loader_win.cc:147] Missing value path for key Software\Google\Chrome\Extensions\fcoeoabgfenejglbffodgkkbkcdhcgfn.
+843800 bytes written to file C:/Users/haker/OneDrive/Documents/EF_Hult_prize_website/design/review/alive-home-v7.png
