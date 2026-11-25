@@ -21,10 +21,10 @@ window.addEventListener('DOMContentLoaded', () => {
     { heading:'A global stage for ideas.', description:'Discover Hult Prize and the journey from a campus round to a global community.', action:'Explore the competition', url:'competition.html' }
   ] : [
     null,
-    { heading:'مع بعض، بنصنع التجربة.', description:'اتعرّف على الطلبة اللي بينظّموا الجولة الجامعية، من استقبال الفرق لحد يوم الفعالية.', action:'اكتشف الأقسام', url:'committees.html' },
-    { heading:'فكرتك ليها مكان هنا.', description:'كوّن فريقك وابدأ طوّر حل لمشكلة تهمّ مجتمعك.', action:'اكتشف المسابقة', url:'competition.html' },
-    { heading:'من المنوفية للعالم.', description:'من جامعتنا بنجمع طلبة عندهم أفكار وطموح يشتغلوا مع بعض على أثر حقيقي.', action:'إحنا مين؟', url:'about.html' },
-    { heading:'فكرة تبدأ رحلة عالمية.', description:'اكتشف هالت برايز ورحلة الفرق من الجولة الجامعية لمجتمع عالمي.', action:'اعرف المسابقة', url:'competition.html' }
+    { heading:'ورا كل فعالية فريق', description:'اتعرّف على الطلبة اللي بينظموا الجولة في جامعتنا', action:'اكتشف الأقسام', url:'committees.html' },
+    { heading:'فكرتك ليها مكان هنا', description:'اختار مشكلة من مجتمعك وجرّب حلها مع فريقك', action:'اكتشف المسابقة', url:'competition.html' },
+    { heading:'من المنوفية للعالم', description:'اكتشف حكاية هالت برايز في جامعة المنوفية الأهلية', action:'إحنا مين؟', url:'about.html' },
+    { heading:'من الجامعة إلى المسرح العالمي', description:'اتعرّف على مراحل المسابقة من الجولة الجامعية للنهائيات', action:'اعرف المسابقة', url:'competition.html' }
   ];
   let index = 0;
   let timer;

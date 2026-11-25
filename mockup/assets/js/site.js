@@ -24,8 +24,10 @@ function effectiveStatus(season){
 
 /* زر مشروط: مبيظهرش غير لما الرابط الرسمي موجود */
 function gatedBtn(label, url, cls){
+  url = webUrl(url);
   if (!url) return '';
-  return `<a class="${cls}" href="${esc(url)}">${esc(label)} <span class="arrow">←</span></a>`;
+  const external = /^https?:\/\//.test(url);
+  return `<a class="${cls}" href="${esc(url)}"${external ? ' target="_blank" rel="noopener"' : ''}>${esc(label)} <span class="arrow">←</span></a>`;
 }
 /* بند معلومة مع حالة «هتتعلن قريب» */
 function infoRow(icon, label, value){
@@ -59,7 +61,7 @@ function renderChrome(){
     </nav>`;
 
   const footerContact = document.getElementById('footer-contact');
-  if (footerContact) footerContact.href = 'mailto:' + SITE.contact.email;
+  if (footerContact) footerContact.href = contactUrl();
   /* القائمة */
   const menuBtn = document.getElementById('menu-btn');
   const panel = document.getElementById('menu-panel');
@@ -108,13 +110,13 @@ function heroActions(){
           <a class="hero-link" href="${PAGES.committees}">انضم للتنظيم <span class="arrow">←</span></a>`;
 }
 function primaryAction(st){
-  if (st === 'open' && SITE.season.registerUrl)
-    return `<a class="btn btn-primary" href="${esc(SITE.season.registerUrl)}">سجّل فريقك <span class="arrow">←</span></a>`;
+  if (st === 'open' && webUrl(SITE.season.registerUrl))
+    return `<a class="btn btn-primary" href="${esc(webUrl(SITE.season.registerUrl))}">سجّل فريقك <span class="arrow">←</span></a>`;
   if (st === 'open')
     return `<a class="btn btn-primary" href="${PAGES.competition}">سجّل فريقك <span class="arrow">←</span></a>
             <div class="pending" style="margin-top:8px">رابط التقديم الرسمي هيتعلن قريب — تابعونا</div>`;
   return `<div class="pending" style="margin-top:2px">موعد التسجيل لسه هيتعلن — تابعونا للإعلان الرسمي</div>
-          <a class="btn btn-outline" href="mailto:${esc(SITE.contact.email)}" style="margin-top:10px">اسأل اللجنة</a>`;
+          <a class="btn btn-outline" href="${esc(contactUrl())}" style="margin-top:10px">اسأل اللجنة</a>`;
 }
 function barContent(st){
   if (st === 'open'){
@@ -124,8 +126,8 @@ function barContent(st){
       const d = daysLeft(s.deadline);
       meta = 'باقي ' + arNum(Math.max(d,0)) + ' ' + (d===1?'يوم':'أيام') + ' — ' + fmtDateCairo(s.deadline);
     }
-    const cta = s.registerUrl
-      ? `<a class="mini-btn" href="${esc(s.registerUrl)}">سجّل فريقك</a>`
+    const cta = webUrl(s.registerUrl)
+      ? `<a class="mini-btn" href="${esc(webUrl(s.registerUrl))}">سجّل فريقك</a>`
       : `<a class="mini-btn" href="${PAGES.competition}">سجّل فريقك</a>`;
     return {b:'التسجيل مفتوح', m:meta, cta};
   }
@@ -157,7 +159,7 @@ function mountStickyBar(st){
 
 /* ---------- الفعاليات ---------- */
 function allEvents(){
-  return [...SITE.events.demo, ...SITE.events.real];
+  return [...SITE.events.real, ...SITE.events.demo];
 }
 function eventChip(st){
   const map = {
@@ -176,11 +178,11 @@ function eventCard(ev){
   return `
   <a class="card card-link" href="${PAGES.event}${esc(ev.slug)}">
     <article class="event-card">
-      <div class="date-badge"><b>${esc(ev.day)}</b><span>${esc(ev.month)}</span></div>
+      ${ev.poster ? `<img class="event-poster-thumb" src="${esc(ev.poster)}" alt="${esc(ev.title)}">` : (ev.day && ev.day !== '—' ? `<div class="date-badge"><b>${esc(ev.day)}</b><span>${esc(ev.month)}</span></div>` : '')}
       <div class="event-info">
-        ${eventChip(ev.status)} ${demoBadge()}
+        ${eventChip(ev.status)} ${SITE.events.demo.includes(ev) ? demoBadge() : ''}
         <h3>${esc(ev.title)}</h3>
-        ${ev.dateISO ? `<p class="meta">🕐 ${esc(fmtDateCairo(ev.dateISO))}</p>` : ''}
+        ${ev.dateISO ? `<p class="meta">🕐 ${esc(ev.dateLabel || fmtDateCairo(ev.dateISO))}</p>` : ''}
         ${ev.time ? `<p class="meta">🕐 ${esc(ev.time)} — بتوقيت القاهرة</p>` : ''}
         ${ev.place ? `<p class="meta">📍 ${esc(ev.place)}</p>` : ''}
         ${ev.changed ? `<p class="meta" style="color:var(--s-warn-txt); font-weight:600">⚠ ${esc(ev.changed)}</p>` : ''}
@@ -189,12 +191,7 @@ function eventCard(ev){
   </a>`;
 }
 /* أقرب فعالية قادمة مؤكدة — المؤجلة بلا بديل بتخرج من الاختيار */
-function nextConfirmedEvent(){
-  const now = Date.now();
-  return allEvents()
-    .filter(e => e.status === 'upcoming' && (!e.dateISO || new Date(e.dateISO).getTime() >= now - 43200000))
-    .sort((a,b) => (a.dateISO ? new Date(a.dateISO) : Infinity) - (b.dateISO ? new Date(b.dateISO) : Infinity))[0] || null;
-}
+
 
 /* ---------- اللجان والأعضاء ---------- */
 function allCommittees(){ return [...SITE.committees.demo, ...SITE.committees.real]; }
@@ -256,7 +253,7 @@ function pageHome(){
     tState.textContent = 'التسجيل مفتوح';
     tCta.className = 'btn-card primary';
     tCta.innerHTML = `سجّل فريقك <span class="arrow">←</span>`;
-    tCta.href = SITE.season.registerUrl ? SITE.season.registerUrl : PAGES.competition;
+    tCta.href = webUrl(SITE.season.registerUrl) || PAGES.competition;
   } else {
     tState.textContent = st === 'closed' ? 'التسجيل مغلق' : 'موعد التسجيل لسه هيتعلن';
     tCta.className = 'btn-card outline';
@@ -270,7 +267,7 @@ function pageHome(){
   const regOpen = st === 'open';
   document.getElementById('timeline').innerHTML = SITE.steps.map((s, i) => {
     const act = (s.whenRegOpen && !regOpen) ? '' :
-      (s.href ? `<a class="step-link" href="${esc(s.href)}">${esc(s.action || 'اعرف أكتر')} <span class="arrow">←</span></a>` : '');
+      (/^[\w-]+\.html(?:#[\w-]+)?$/.test(s.href) ? `<a class="step-link" href="${esc(s.href)}">${esc(s.action || 'اعرف أكتر')} <span class="arrow">←</span></a>` : '');
     return `<div class="step"><div class="step-num">${arNum(i+1)}</div>
       <div class="step-body"><h3>${esc(s.title)}</h3><p>${esc(s.desc)}</p>${act}</div></div>`;
   }).join('');
@@ -297,15 +294,15 @@ function pageHome(){
 function pageCompetition(){
   const st = effectiveStatus(SITE.season);
   const c = SITE.competition;
-  const canRegister = st === 'open' && SITE.season.registerUrl;
-  const emailLink = 'mailto:' + SITE.contact.email;
+  const canRegister = st === 'open' && webUrl(SITE.season.registerUrl);
+  const emailLink = contactUrl();
   document.getElementById('comp-status').innerHTML = statusChip(st) + deadlineLine(st);
   document.getElementById('comp-action').innerHTML = canRegister
-    ? '<a href="' + esc(SITE.season.registerUrl) + '">سجّل فريقك ←</a>'
+    ? '<a href="' + esc(webUrl(SITE.season.registerUrl)) + '">سجّل فريقك ←</a>'
     : '<a href="#comp-details">اكتشف تفاصيل المشاركة ↓</a>';
   document.getElementById('ask-team').href = emailLink;
 
-  document.getElementById('official-rules').href = SITE.season.rulesUrl || SITE.globalUrl;
+  document.getElementById('official-rules').href = webUrl(SITE.season.rulesUrl) || webUrl(SITE.globalUrl);
   document.getElementById('entry-facts').innerHTML = [
     ['حجم الفريق', c.teamSize],
     ['مين يقدر يشارك؟', c.eligibility || 'شروط الأهلية هتتعلن مع فتح التسجيل.'],
@@ -314,7 +311,7 @@ function pageCompetition(){
   const regOpen = st === 'open';
   document.getElementById('comp-steps').innerHTML = SITE.steps.map((s, i) => {
     const act = (s.whenRegOpen && !regOpen) ? '' :
-      (s.href ? `<a class="step-link" href="${esc(s.href)}">${esc(s.action || 'اعرف أكتر')} <span class="arrow">←</span></a>` : '');
+      (/^[\w-]+\.html(?:#[\w-]+)?$/.test(s.href) ? `<a class="step-link" href="${esc(s.href)}">${esc(s.action || 'اعرف أكتر')} <span class="arrow">←</span></a>` : '');
     return `<div class="step"><div class="step-num">${arNum(i+1)}</div>
       <div class="step-body"><h3>${esc(s.title)}</h3><p>${esc(s.desc)}</p>${act}</div></div>`;
   }).join('');
@@ -323,29 +320,36 @@ function pageCompetition(){
 }
 
 function pageEvents(){
-  const st = effectiveStatus(SITE.season);
-  document.getElementById('page-head').innerHTML = `
-    <a class="back" href="${PAGES.home}">← الرئيسية</a>
-    <h1>الفعاليات</h1>
-    <div style="margin-top:10px">${statusChip(st)}</div>`;
-  const evs = allEvents();
-  const upcoming = evs.filter(e => e.status === 'upcoming');
-  const others = evs.filter(e => e.status !== 'upcoming');
-  let html = '';
-  if (upcoming.length){
-    html += `<h2 style="font-size:16px; margin:4px 0 10px">الفعاليات القادمة المؤكدة</h2>
-             <div class="card-list">${upcoming.map(eventCard).join('')}</div>`;
-  } else {
-    html += `<div class="notice warn"><span class="ico">⏳</span>
-      <div><b>لم يُعلن موعد فعالية قادمة</b>
-      <p>تابع الصفحة أو اسأل اللجنة — أول ما تتعتمد فعالية هتظهر هنا.</p></div></div>`;
+  const events = allEvents();
+  const now = Date.now();
+  const isUpcoming = event => eventIsUpcoming(event, now);
+  const featured = nextConfirmedEvent(now);
+  const groups = [];
+  if (featured) {
+    const ev = featured;
+    const detailUrl = PAGES.event + encodeURIComponent(ev.slug);
+    groups.push(`<article class="schedule-feature">
+      <div class="schedule-copy">
+        ${eventChip(ev.status)}<p class="schedule-date">${esc(ev.dateLabel || fmtDateCairo(ev.dateISO))}</p>
+        <h2>${esc(ev.title)}</h2>
+        <p class="schedule-summary">${esc(ev.desc)}</p>
+        <div class="schedule-meta">${[ev.place, ev.time].filter(Boolean).map(value => `<p>${esc(value)}</p>`).join('')}</div>
+        <div class="schedule-actions">${gatedBtn(ev.actionLabel || 'احجز مكانك', ev.actionUrl, 'btn btn-primary')}
+          <a href="${esc(detailUrl)}">تفاصيل الفعالية <span aria-hidden="true">←</span></a>
+        </div>
+      </div>
+      ${ev.cover ? `<a class="schedule-poster" href="${esc(detailUrl)}" aria-label="${esc(ev.title)}"><img src="${esc(ev.cover)}" alt=""></a>` : ''}
+    </article>`);
   }
-  if (others.length){
-    html += `<h2 style="font-size:16px; margin:24px 0 10px">تحديثات وفعاليات سابقة</h2>
-             <div class="card-list">${others.map(eventCard).join('')}</div>`;
+  const upcoming = events.filter(ev => ev !== featured && isUpcoming(ev));
+  const archive = events.filter(ev => !isUpcoming(ev))
+    .map(ev => ev.status === 'upcoming' ? { ...ev, status: 'past' } : ev);
+  for (const [title, entries] of [['الفعاليات القادمة المؤكدة', upcoming], ['تحديثات وفعاليات سابقة', archive]]) {
+    if (entries.length) groups.push(`<section class="schedule-group"><h2>${title}</h2>
+      <div class="schedule-grid">${entries.map(eventCard).join('')}</div></section>`);
   }
-  document.getElementById('events-list').innerHTML = html;
-  mountStickyBar(st);
+  if (!featured && !upcoming.length) groups.unshift('<p class="schedule-empty">لم يُعلن موعد فعالية قادمة</p>');
+  document.getElementById('events-list').innerHTML = groups.join('');
 }
 
 function pageEvent(){
@@ -362,25 +366,36 @@ function pageEvent(){
       <a href="${PAGES.events}">شوف جدول الفعاليات <span class="arrow">←</span></a></div></div>`;
     return;
   }
-  document.getElementById('page-head').innerHTML = `
-    <a class="back" href="${PAGES.events}">← الفعاليات</a>
-    <h1>${esc(ev.title)}</h1>
-    <div style="margin-top:10px">${eventChip(ev.status)} ${demoBadge()}</div>`;
   const action = (ev.status !== 'cancelled' && ev.status !== 'postponed')
-    ? (ev.actionUrl
+    ? (webUrl(ev.actionUrl)
         ? gatedBtn(ev.actionLabel || 'احجز مكانك', ev.actionUrl, 'btn btn-primary')
         : `<div class="pending">طريقة الحضور هتتعلن قريب</div>`)
     : '';
-  document.getElementById('event-detail').innerHTML = `
-    ${ev.changed ? `<div class="notice warn"><span class="ico">⚠</span><div><b>تنبيه</b><p>${esc(ev.changed)}</p></div></div>` : ''}
-    <div class="card">
-      ${ev.dateISO ? `<div class="meta-row"><span class="ico">📅</span>${esc(fmtDateCairo(ev.dateISO))}</div>` : ''}
-      ${ev.time ? `<div class="meta-row"><span class="ico">🕐</span>${esc(ev.time)} — بتوقيت القاهرة</div>` : ''}
-      <div class="meta-row"><span class="ico">📍</span>${ev.place ? esc(ev.place) : 'المكان هيتعلن قريب'}</div>
-      <p style="margin-top:12px; font-size:13.5px; line-height:1.95; color:var(--muted)">${esc(ev.desc)}</p>
+  const head = document.getElementById('page-head');
+  head.classList.add('event-intro');
+  head.innerHTML = `
+    ${ev.cover ? `<img class="event-cover" src="${esc(ev.cover)}" alt="" fetchpriority="high">` : ''}
+    <div class="event-intro-copy">
+      <a class="back" href="${PAGES.events}">← الفعاليات</a>
+      <h1>${esc(ev.title)}</h1>
+      <p>${esc(ev.desc)}</p>
       ${action}
+    </div>`;
+  document.getElementById('event-detail').innerHTML = `
+    ${ev.changed ? `<div class="notice warn">${esc(ev.changed)}</div>` : ''}
+    <div class="event-facts">
+      <div>${eventChip(ev.status)} ${SITE.events.demo.includes(ev) ? demoBadge() : ''}</div>
+      ${ev.dateISO ? `<div><small>التاريخ</small><strong>${esc(ev.dateLabel || fmtDateCairo(ev.dateISO))}</strong></div>` : ''}
+      ${ev.time ? `<div><small>بتوقيت القاهرة</small><strong>${esc(ev.time)}</strong></div>` : ''}
+      <div><small>المكان</small><strong>${ev.place ? esc(ev.place) : 'المكان هيتعلن قريب'}</strong></div>
     </div>
-    <p style="margin-top:12px; font-size:12px; color:var(--muted)">تغييرات الموعد والمكان بتظهر على نفس الرابط ده — شاركه ومتقلقش.</p>`;
+    <div class="event-body">
+      <div class="event-reading">
+        ${ev.participation ? `<section><h2>مين يقدر يسجّل</h2><p>${esc(ev.participation)}</p></section>` : ''}
+        ${ev.outcomes ? `<section><h2>هتشتغل على إيه</h2><ul>${ev.outcomes.map(item => `<li>${esc(item)}</li>`).join('')}</ul></section>` : ''}
+      </div>
+      ${localMediaPath(ev.poster) ? `<a class="event-art" href="${esc(ev.poster)}"><img src="${esc(ev.poster)}" alt="${esc(ev.title)}" loading="lazy"></a>` : ''}
+    </div>`;
 }
 
 function pageCommittees(){
@@ -414,7 +429,7 @@ function pageCommittee(){
     <div style="margin-top:10px">${joinStateLine(c.join)} ${demoBadge()}</div>
     <p style="margin-top:12px; font-size:13.5px; line-height:1.95; color:var(--muted)">${esc(c.desc)}</p>`;
   const apply =
-    c.join === 'open' ? (c.joinUrl
+    c.join === 'open' ? (webUrl(c.joinUrl)
       ? gatedBtn('قدّم للانضمام', c.joinUrl, 'btn btn-primary')
       : `<a class="btn btn-primary" href="#site-footer">قدّم للانضمام — تواصل مع اللجنة</a>`)
     : c.join == null ? '<div class="pending">موعد التطوع لم يُعلن</div>' : c.join === 'soon'
@@ -456,8 +471,8 @@ function pageMember(){
   const initials = memberInitials(m.name);
   const links = m.links
     ? `<div class="links-row">
-        ${m.links.facebook ? `<a href="${esc(m.links.facebook)}" aria-label="فيسبوك">f</a>` : ''}
-        ${m.links.linkedin ? `<a href="${esc(m.links.linkedin)}" aria-label="لينكدإن">in</a>` : ''}
+        ${webUrl(m.links.facebook) ? `<a href="${esc(webUrl(m.links.facebook))}" aria-label="فيسبوك">f</a>` : ''}
+        ${webUrl(m.links.linkedin) ? `<a href="${esc(webUrl(m.links.linkedin))}" aria-label="لينكدإن">in</a>` : ''}
        </div>` : '';
   document.getElementById('page-head').innerHTML = `
     <a class="back" href="${PAGES.committees}">← الأقسام</a>
@@ -491,13 +506,13 @@ function faqBlock(){
   const season = SITE.season;
   const competition = SITE.competition;
   const status = effectiveStatus(season);
-  const contact = `<a href="mailto:${esc(SITE.contact.email)}">راسل اللجنة المنظمة</a>`;
+  const contact = `<a href="${esc(contactUrl())}">راسل اللجنة المنظمة</a>`;
   let registration = 'موعد التسجيل لسه ما اتعلنش. تابع <a href="#follow-us">حسابات الفريق</a>، وفي الوقت ده اتفق مع زمايلك على المشكلة والدور اللي هيمسكه كل واحد.';
   if (status === 'closed') {
     registration = `التسجيل للجولة دي اتقفل. لو كنت بعت طلبك وعندك استفسار عنه، ${contact} باسم الفريق وتاريخ الإرسال. ولو لسه ما قدمتش، تابع إعلان الجولة الجاية.`;
   } else if (status === 'open') {
-    registration = season.registerUrl
-      ? `التسجيل مفتوح. افتح <a href="${esc(season.registerUrl)}">نموذج تسجيل الفريق</a>، وراجع المطلوب مع فريقك قبل الإرسال. احتفظ برسالة التأكيد لو ظهرت لك.`
+    registration = webUrl(season.registerUrl)
+      ? `التسجيل مفتوح. افتح <a href="${esc(webUrl(season.registerUrl))}">نموذج تسجيل الفريق</a>، وراجع المطلوب مع فريقك قبل الإرسال. احتفظ برسالة التأكيد لو ظهرت لك.`
       : `التسجيل مفتوح، ورابط النموذج لسه ما اتنشرش هنا. ${contact} واطلب رابط التقديم المعتمد.`;
     if (season.deadline) registration += ` آخر موعد بتوقيت القاهرة: ${esc(fmtDateCairo(season.deadline))}.`;
   }

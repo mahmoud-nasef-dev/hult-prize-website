@@ -3,7 +3,8 @@ const dateInCairo = new Intl.DateTimeFormat(document.documentElement.lang === 'e
 });
 
 function updateSeason() {
-  const {status, deadline, registerUrl} = SITE.season;
+  const {status, deadline} = SITE.season;
+  const registerUrl = webUrl(SITE.season.registerUrl);
   const end = deadline ? Date.parse(deadline) : NaN;
   const closed = status === 'closed' || (status === 'open' && end <= Date.now());
   const open = status === 'open' && !closed;
@@ -17,11 +18,19 @@ function updateSeason() {
 }
 updateSeason();
 
-const nextEvent = SITE.events.real.filter(event => event.status === 'upcoming' &&
-  Date.parse(event.dateISO) >= Date.now()).sort((a,b) => Date.parse(a.dateISO) - Date.parse(b.dateISO))[0];
+const nextEvent = nextConfirmedEvent();
 if (nextEvent) {
-  document.querySelector('[data-event]').textContent = nextEvent.title + ' · ' + dateInCairo.format(Date.parse(nextEvent.dateISO));
+  document.querySelector('[data-event]').textContent = nextEvent.title + ' · ' + (nextEvent.dateLabel || dateInCairo.format(Date.parse(nextEvent.dateISO)));
+  if (nextEvent.poster) {
+    const photo = document.querySelector('.event-photo img');
+    photo.src = nextEvent.poster;
+    photo.alt = nextEvent.title;
+    photo.parentElement.classList.add('has-poster');
+  }
   const eventLink = document.querySelector('[data-event-link]');
   eventLink.href = 'event.html?e=' + encodeURIComponent(nextEvent.slug);
   eventLink.textContent = 'تفاصيل الفعالية';
 }
+
+const footerContact = document.getElementById("footer-contact");
+if (footerContact) footerContact.href = contactUrl();

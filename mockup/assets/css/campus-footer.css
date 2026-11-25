@@ -29,7 +29,7 @@
 }
 .footer-brand { display: inline-flex; align-items: center; gap: 14px; text-decoration: none; }
 .footer-brand img { border-radius: 18px; }
-.footer-brand bdi { display: block; font: 700 clamp(1.45rem, 2.5vw, 2.1rem)/1.2 Arial, sans-serif; }
+.footer-brand bdi { display: block; font: 700 clamp(1.45rem, 2.5vw, 2.1rem)/1.2 'Plus Jakarta Sans', sans-serif; }
 .footer-brand small { display: block; margin-top: 3px; color: #c0d4cd; font-size: .98rem; }
 .campus-footer h2 { font-size: 1.15rem; margin: 0 0 14px; }
 .footer-community h2 { margin: 22px 0 9px; }
@@ -96,7 +96,7 @@ img.university-mark[hidden] { display:none }
 .campus-footer a { color:inherit }
 [data-language-picker] { position:relative; z-index:45; flex:none }
 .stage header [data-language-picker] { margin-inline-start:auto }
-.language-picker { color:#fff4e7; font:600 14px/1.4 'IBM Plex Sans Arabic',Arial,sans-serif }
+.language-picker { color:#fff4e7; font:600 14px/1.4 'IBM Plex Sans Arabic','Plus Jakarta Sans',Arial,sans-serif }
 .language-picker summary,.language-picker a { display:flex; align-items:center; gap:7px; padding:7px 10px; min-height:38px; cursor:pointer }
 .language-picker summary { list-style:none; border:1px solid #5b7373; border-radius:22px; background:#1b3438 }
 .language-picker summary::-webkit-details-marker { display:none }

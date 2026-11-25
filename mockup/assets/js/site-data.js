@@ -27,7 +27,7 @@ const SITE = {
   /* ===== تفاصيل المشاركة بفريق (FR-04) — null = هتتعلن قريب ===== */
   competition: {
     eligibility: null,      /* «مين المؤهل للمشاركة» */
-    teamSize: '٣–٤ أفراد',
+    teamSize: '٢–٤ طلاب',
     deliverable: null,      /* «إيه المطلوب تسليمه» */
     intro: 'جولة Hult Prize الجامعية بجامعة المنوفية الأهلية — مرحلة التأهل المحلية من مسار المسابقة العالمية.'
   },
@@ -41,7 +41,7 @@ const SITE = {
 
   /* ===== خطوات الجولة الجامعية (تجريبية — تعتمدها اللجنة) ===== */
   steps: [
-    {title:'كوّن فريقك',        desc:'٣–٤ أفراد من تخصصات مختلفة',                action:'اعرف الشروط',  href:'competition.html#comp-details', whenRegOpen:false},
+    {title:'كوّن فريقك',        desc:'٢–٤ طلاب من تخصصات مختلفة',                action:'اعرف الشروط',  href:'competition.html#comp-details', whenRegOpen:false},
     {title:'جهّز فكرتك',        desc:'حل مشكلة حقيقية بأثر واضح على الناس',         action:null,          href:null,           whenRegOpen:false},
     {title:'قدّم في موعد التسجيل', desc:'لما التسجيل يفتح، سجّل بيانات فريقكم وارفع عرضكم من النموذج', action:'سجّل فريقك', href:null, whenRegOpen:true},
     {title:'يوم التحكيم',       desc:'اعرض مشروعك قدام المحكّمين في الجولة المحلية', action:'شوف الفعاليات', href:'events.html',   whenRegOpen:false}
@@ -93,7 +93,32 @@ const SITE = {
         changed:'اتلغت الفعالية — تابعوا الإعلان عن البديل'
       }
     ],
-    real: []
+    real: [{
+      "slug": "ideation-bootcamp",
+      "title": "معسكر تطوير الأفكار",
+      "status": "upcoming",
+      "dateISO": "2026-12-06T10:00:00+02:00",
+      "endISO": "2026-12-10T17:00:00+02:00",
+      "day": "٦–١٠",
+      "month": "ديسمبر",
+      "dateLabel": "٦–١٠ ديسمبر ٢٠٢٦",
+      "time": "١٠ صباحًا إلى ٥ مساءً يوميًا",
+      "place": "مركز إبداع مصر الرقمية كرييتيفا المنوفية",
+      "desc": "كل مشروع ناجح بدأ بفكرة. بالتعاون بين مراكز إبداع مصر الرقمية كرييتيفا المنوفية وجامعة المنوفية الأهلية، بنقدملكم تجربة عملية مكثفة تنقلكم من مجرد فكرة إلى مشروع تقدروا تطوروه وتعرضوه بشكل احترافي",
+      "participation": "كل طالب يستطيع التسجيل سواء عنده فكرة أو لأ. عدد الفريق للمشاركة في هالت برايز بجامعة المنوفية الأهلية من ٢ لـ ٤ طلاب، ولو مش عندك فريق سجّل برضو — وكل طالب يملأ الاستمارة بنفسه",
+      "actionLabel": "سجّل في البوت كامب",
+      "actionUrl": "https://forms.gle/jkU92X6962y9ke4i6",
+      "outcomes": [
+            "فهم المشكلات واحتياجات المستخدمين واكتشاف فرص الابتكار",
+            "استخدام منهجية Design Thinking لتطوير الأفكار",
+            "توليد حلول إبداعية وتوظيف التكنولوجيا في تطويرها",
+            "تحويل الأفكار إلى Prototypes واختبارها وتطويرها",
+            "بناء Business Model Canvas لمشروعكم",
+            "اكتساب مهارات Pitching وعرض الأفكار بشكل احترافي"
+      ],
+      "cover": "assets/media/creativa-bootcamp-stage.png",
+      "poster": "assets/media/ideation-bootcamp.png"
+}]
   },
 
   /* ===== اللجان (FR-07) =====
@@ -200,3 +225,30 @@ const PAGES = {
   member:'member.html?m=',
   about:'about.html'
 };
+
+function eventIsUpcoming(event, now = Date.now()) {
+  const end = event.endISO || event.dateISO;
+  return event.status === 'upcoming' && (!end || Date.parse(end) >= now);
+}
+
+function nextConfirmedEvent(now = Date.now()) {
+  return SITE.events.real.filter(event => eventIsUpcoming(event, now))
+    .sort((a, b) => (Date.parse(a.dateISO) || Infinity) - (Date.parse(b.dateISO) || Infinity))[0] || null;
+}
+
+// External destinations in editable site data must be web URLs.
+function webUrl(value) {
+  try {
+    const url = new URL(value);
+    return ['http:', 'https:'].includes(url.protocol) ? url.href : '';
+  } catch { return ''; }
+}
+
+function contactUrl() {
+  const email = SITE.contact.email;
+  return /^[^\s@?&#%]+@[^\s@?&#%]+\.[^\s@?&#%]+$/.test(email) ? 'mailto:' + encodeURI(email) : '#follow-us';
+}
+
+function localMediaPath(path) {
+  return typeof path === 'string' && /^assets\/(?:[\w-]+\/)*[\w.-]+\.(?:png|webp|jpe?g)$/i.test(path);
+}

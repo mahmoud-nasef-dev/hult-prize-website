@@ -154,10 +154,14 @@
   const filmCover = document.getElementById('film-cover');
   const filmVideo = document.getElementById('film-video');
   if (filmCover && filmVideo) {
+    filmVideo.controls = false;
     filmCover.querySelector('.film-cover-play')?.addEventListener('click', () => {
-      filmVideo.play();
+      filmVideo.controls = true;
+      filmCover.hidden = true;
+      filmVideo.focus();
+      filmVideo.play().catch(() => { filmVideo.controls = true; });
     });
-    filmVideo.addEventListener('play', () => filmCover.classList.add('is-playing'));
+    filmVideo.addEventListener('play', () => { filmCover.hidden = true; filmVideo.controls = true; });
   }
 
   /* site.js بيرندر المحتوى على DOMContentLoaded —

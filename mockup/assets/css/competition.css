@@ -7,19 +7,19 @@ body[data-page="competition"] {
   --canvas:#142d30; --card:#193639; --ink:#fff7ed; --muted:#c2d1cb; --line:#486566; --primary:#ffabc9;
 }
 main { max-width:none }
-main section { padding:clamp(44px,6vw,92px) max(6vw,calc((100vw - 1320px)/2)); scroll-margin-top:85px }
-main h2 { font-size:clamp(30px,3vw,49px); line-height:1.35; margin-bottom:26px }
+main section { padding:clamp(64px,8vw,100px) max(6vw,calc((100vw - 1320px)/2)); scroll-margin-top:85px }
+main h2 { font-size:clamp(1.55rem,3vw,2.4rem); line-height:1.4; font-weight:700; margin-bottom:24px }
 .competition-hero {
   display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:6%;
   background:#112a2d; color:#fff7ed; overflow:hidden;
 }
 .home-link { color:#c1d7d1; font-size:.88rem; text-decoration:none }
-.hero-intro h1 { font-size:clamp(44px,5.4vw,88px); line-height:1.22; margin:20px 0 16px }
+.hero-intro h1 { font-size:clamp(2.5rem,5.2vw,4.25rem); line-height:1.25; font-weight:700; margin:20px 0 16px }
 .hero-intro em { color:#ff95c3; font-style:normal }
 .hero-intro p { max-width:43ch; line-height:1.9; color:#dfebe5; font-size:clamp(1rem,1.3vw,1.18rem) }
-.competition-hero figure { position:relative; border-radius:42% 42% 16px 16px; overflow:hidden; aspect-ratio:1.17; background:#254849; box-shadow:-9px 10px 0 #365858 }
+.competition-hero figure { position:relative; border-radius:20px; overflow:hidden; aspect-ratio:4/3; background:#254849; box-shadow:0 24px 48px -24px #04181b80 }
 .competition-hero img,.journey-photo img { width:100%; height:100%; object-fit:cover }
-#comp-action a { display:inline-block; padding:11px 24px; border-radius:32px; margin:24px 0 14px; background:#fa9cc5; color:#361327; font-weight:700; text-decoration:none }
+#comp-action a { display:inline-flex; align-items:center; min-height:52px; padding:12px 30px; border-radius:999px; margin:24px 0 14px; background:#fa9cc5; color:#361327; font-weight:700; text-decoration:none }
 #comp-action a:hover { background:#ffc6df }
 #comp-status .chip { background:transparent; color:#ede4d7; border:0; padding-inline:0 }
 .participation dl { display:grid; grid-template-columns:.8fr 1.1fr 1.1fr; gap:24px; margin:0 0 24px }
@@ -37,12 +37,12 @@ main h2 { font-size:clamp(30px,3vw,49px); line-height:1.35; margin-bottom:26px }
 .journey .step-body p { color:#d5e0dc; font-size:1rem }
 .journey .step-link { color:#ffaacf }
 .questions .faq { border-width:0 0 1px; border-radius:0; background:transparent }
-.questions summary { font-size:1.1rem; padding:18px 0 }
-.questions .answer { font-size:1rem }
+.questions summary { font-size:1.25rem; font-weight:700; padding:18px 0 }
+.questions .answer { font-size:1.1rem }
 .site-footer { background:#102629; margin-top:0 }
 @media(max-width:740px) {
   .competition-hero,.journey,.questions { grid-template-columns:1fr; gap:25px }
-  .competition-hero figure { aspect-ratio:1.95; border-radius:70px 12px 12px 12px }
+  .competition-hero figure { aspect-ratio:16/10; border-radius:20px }
   .participation dl { grid-template-columns:1fr; gap:0 }
   .participation dl div { padding:14px 0 }
   .journey-photo { aspect-ratio:2.1 }
@@ -62,8 +62,8 @@ main h2 { font-size:clamp(30px,3vw,49px); line-height:1.35; margin-bottom:26px }
     radial-gradient(ellipse at 83% 110%,#403744 0,transparent 52%),#102b30;
 }
 .competition-hero .pitch-poster {
-  border-radius:8px 64px 8px 8px; aspect-ratio:1.2; isolation:isolate;
-  border:1px solid #91aaa47a; box-shadow:-9px 10px 0 #d4aba4,0 20px 46px #051e2352;
+  border-radius:20px; aspect-ratio:4/3; isolation:isolate;
+  border:1px solid #91aaa47a; box-shadow:0 24px 48px -24px #04181b99;
 }
 .pitch-poster::after {
   content:""; position:absolute; inset:0; pointer-events:none;
@@ -154,6 +154,8 @@ main h2 { font-size:clamp(30px,3vw,49px); line-height:1.35; margin-bottom:26px }
 }
 .film-cover-time{
   position:absolute; bottom:56px; inset-inline-start:18px;
-  color:#fff; font:600 12px/1 Arial,sans-serif;
-  background:rgba(9,23,25,.72); border-radius:6px; padding:5px 8px;
+  color:#fff; font:600 12px/1 'Plus Jakarta Sans',sans-serif;
+  background:rgba(9,23,25,.72); border-radius:6px; padding:5px 8px; font-family:'Plus Jakarta Sans',sans-serif;
 }
+
+.film-cover[hidden] { display:none }

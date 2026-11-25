@@ -7,17 +7,59 @@
 .hero-controls .hero-dot { width:12px; height:12px; padding:0; border-radius:50% }
 .hero-controls .hero-dot[aria-current="true"] { background:#ff9dc5; border-color:#ff9dc5; transform:scale(1.25) }
 .hero-controls button:focus-visible { outline:3px solid #fff; outline-offset:4px }
-.stage .hero { padding-bottom:100px }
 @media (prefers-reduced-motion:reduce) { .hero-gallery img { transition:none; transform:none } .hero-gallery img.is-active { transform:none } }
 
 /* Keep one frame size while choosing the most useful crop for each image. */
-.stage .hero { height:clamp(590px,78svh,810px); min-height:0 }
 .hero-gallery img:nth-child(1) { object-position:50% 45% }
 .hero-gallery img:nth-child(2) { object-position:50% 64% }
 .hero-gallery img:nth-child(3) { object-position:50% 45% }
 .hero-gallery img:nth-child(4) { object-position:50% 48% }
 .hero-gallery img:nth-child(5) { object-position:50% 48% }
 @media(max-width:720px) {
-  .stage .hero { height:clamp(550px,78svh,700px); min-height:0 }
   .hero-gallery img:nth-child(2) { object-position:50% 62% }
 }
+/* Keep the slide copy and the navigation in separate areas. */
+.stage .hero {
+  height: auto;
+  min-height: clamp(32rem, 74svh, 48rem);
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
+  padding: clamp(3rem, 8vh, 6rem) clamp(1.25rem, 8vw, 9rem) 1.5rem;
+  gap: 2rem;
+  text-align: start;
+}
+.stage .hero-copy { width: 100%; max-width: 72rem; align-self: center; position: relative; }
+.stage .hero-copy::before {
+  content: "";
+  position: absolute;
+  inset: -14% -8% -22%;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(62% 66% at 60% 46%, rgba(3,12,15,.72), rgba(3,12,15,.32) 60%, transparent 78%);
+}
+.stage .hero h1 {
+  max-width: 22ch;
+  font-size: clamp(2.6rem, 5.4vw, 4.75rem);
+  font-weight: 700;
+  line-height: 1.22;
+  text-wrap: balance;
+  letter-spacing: 0;
+}
+.stage .hero h1 :is(.opening-line, em) { display: inline; animation: none; }
+.stage .hero h1 em { font-style: normal; color: #ff9dc5; text-shadow: none; }
+.stage .hero .lead { max-width: 52ch; margin: .75rem 0 1.5rem; line-height: 1.85; font-size: clamp(1.05rem, 1.4vw, 1.25rem); }
+.stage .hero .actions { justify-content: flex-start; gap: 14px; }
+.stage .hero .actions .secondary { box-shadow: none !important; }
+.stage .hero .status { margin-top: .75rem; }
+.stage .hero .hero-controls { position: relative; inset: auto; align-self: end; justify-content: flex-start; max-width: 72rem; }
+.stage .hero .back::after {
+  background: linear-gradient(to left, #07191eeb 6%, #081c21c4 44%, #081c2170 66%, #081c2224);
+}
+html[dir="ltr"] .stage .hero .back::after {
+  background: linear-gradient(to right, #07191eeb 6%, #081c21c4 44%, #081c2170 66%, #081c2224);
+}
+@media (max-width: 720px) {
+  .stage .hero { min-height: max(30rem, 68svh); gap: 1.5rem; }
+  .stage .hero .lead { font-size: 1rem; }
+}
+

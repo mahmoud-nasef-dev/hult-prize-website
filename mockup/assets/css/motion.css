@@ -213,7 +213,7 @@
 
 /* Responsive feedback for cards and actions — الحركة هنا مربوطة بـhtml.m-motion
    (بيتحكم فيها motion.js + زرار الحركة) مش بإعداد نظام الزائر */
-@media (hover:hover) {
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
   :is(.event-photo,.route-photo,.department-photo,.about-portrait,.pitch-poster,.faq-photo,.events-opening figure) { overflow:hidden }
   :is(.event-photo,.route-photo,.department-photo,.about-portrait,.pitch-poster,.faq-photo,.events-opening figure) img {
     transition:scale .55s cubic-bezier(.2,.7,.2,1),filter .55s ease;
@@ -230,6 +230,7 @@
   :is(.actions a,.textlink,.about-action,#comp-action a,.btn,.btn-card,.mini-btn):is(:hover,:focus-visible) {
     scale:1.045; box-shadow:0 10px 24px #081c2540;
   }
+  .stage .actions a.secondary:is(:hover,:focus-visible) { scale:1; box-shadow:none; }
   :is(.route-photo,.department,.card-link) {
     transition:scale .3s ease,box-shadow .3s ease,border-color .3s ease;
   }
@@ -247,25 +248,11 @@
 :is(.textlink,.about-action,#comp-action a,.btn,.btn-card,.mini-btn,.actions a) {
   display:inline-flex; align-items:center; justify-content:center; gap:12px;
 }
-:is(.textlink,.about-action,#comp-action a,.btn,.btn-card,.mini-btn)::before {
-  content:"←"; display:inline-grid; place-items:center; flex:none;
-  width:1.8em; height:1.8em; border-radius:50%;
-  background:currentColor; color:inherit;
-  background:rgba(150,80,110,.16);
-  font:600 1em/1 Arial,sans-serif;
-  transition:transform .3s ease,background-color .3s ease;
-}
-html[lang="en"] :is(.textlink,.about-action,#comp-action a,.btn,.btn-card,.mini-btn)::before { content:"→" }
-:is(.textlink,.about-action,#comp-action a,.btn,.btn-card,.mini-btn):is(:hover,:focus-visible)::before { transform:translateX(-4px); background:rgba(150,80,110,.27) }
-html[lang="en"] :is(.textlink,.about-action,#comp-action a,.btn,.btn-card,.mini-btn):is(:hover,:focus-visible)::before { transform:translateX(4px) }
-
-@media (hover:hover) {
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
   .stage .events { transition:transform .4s ease,box-shadow .4s ease,border-color .4s ease }
   .stage .events:hover,.stage .events:focus-within { transform:scale(1.018); box-shadow:0 22px 45px #061b1f55; border-color:#f2a8c8 }
   .event-photo img { transition:scale .55s ease,filter .55s ease }
   .stage .events:hover .event-photo img,.stage .events:focus-within .event-photo img { scale:1.09; filter:brightness(1.12) }
-  :is(.textlink,.about-action,#comp-action a,.btn,.btn-card,.mini-btn,.actions a) { transition:transform .25s ease,box-shadow .25s ease }
-  :is(.textlink,.about-action,#comp-action a,.btn,.btn-card,.mini-btn,.actions a):is(:hover,:focus-visible) { transform:translateY(-3px) scale(1.04); box-shadow:0 9px 22px #061b1f55 }
 }
 
 /* ===== 11) شعار الجامعة وروابطه — نفس الإحساس ===== */

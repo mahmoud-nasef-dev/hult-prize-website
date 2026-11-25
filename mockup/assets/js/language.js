@@ -48,20 +48,46 @@
   window.addEventListener('DOMContentLoaded', () => {
     if (english) {
       const phrases = Object.keys(englishCopy).sort((a,b) => b.length - a.length);
-      const pattern = new RegExp(phrases.join('|'), 'g');
+      const pattern = new RegExp(phrases.map(key => key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'g');
       const translate = text => text.replace(pattern, phrase => englishCopy[phrase])
         .replace(/[٠-٩]/g, digit => String('٠١٢٣٤٥٦٧٨٩'.indexOf(digit)))
         .replaceAll('←', '→').replaceAll('«', '“').replaceAll('»', '”');
-      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-      while (walker.nextNode()) {
-        const node = walker.currentNode;
-        if (!node.parentElement.closest('script,style') && /[\u0600-\u06ff←«»]/.test(node.data)) node.data = translate(node.data);
+      const attributes = ['alt', 'title', 'aria-label'];
+      function translateText(node) {
+        if (node.parentElement?.closest('script,style,[data-language-picker]')) return;
+        const value = translate(node.data);
+        if (node.data !== value) node.data = value;
       }
+      function translateElement(el) {
+        if (el.closest('[data-language-picker]')) return;
+        for (const key of attributes) {
+          if (!el.hasAttribute(key)) continue;
+          const value = el.getAttribute(key);
+          const translated = translate(value);
+          if (value !== translated) el.setAttribute(key, translated);
+        }
+        if (el.dir === 'rtl') el.dir = 'ltr';
+      }
+      function translateTree(node) {
+        if (node.nodeType === Node.TEXT_NODE) return translateText(node);
+        if (node.nodeType !== Node.ELEMENT_NODE) return;
+        translateElement(node);
+        const walker = document.createTreeWalker(node, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
+        while (walker.nextNode()) {
+          const child = walker.currentNode;
+          if (child.nodeType === Node.TEXT_NODE) translateText(child);
+          else translateElement(child);
+        }
+      }
+      translateTree(document.body);
       document.title = translate(document.title);
-      document.querySelectorAll('[aria-label],[title],[alt]').forEach(el => {
-        for (const attr of ['aria-label','title','alt']) if(el.hasAttribute(attr)) el.setAttribute(attr, translate(el.getAttribute(attr)));
-      });
-      document.querySelectorAll('[dir="rtl"]').forEach(el => { el.dir = 'ltr'; });
+      new MutationObserver(records => {
+        for (const record of records) {
+          if (record.type === 'attributes') translateElement(record.target);
+          else if (record.type === 'characterData') translateText(record.target);
+          else record.addedNodes.forEach(translateTree);
+        }
+      }).observe(document.body, {subtree:true, childList:true, characterData:true, attributes:true, attributeFilter:attributes});
     }
     for (const link of document.querySelectorAll('a[href]')) {
       const raw = link.getAttribute('href');
