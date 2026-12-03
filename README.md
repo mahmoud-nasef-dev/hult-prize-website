@@ -25,6 +25,6 @@ The repo contains two large files over GitHub's 50 MB recommended file size:
 
 ## بالعربي
 
-موقع عربي (RTL) لمجتمع Hult Prize في جامعة المنوفية الوطنية.
+موقع عربي (RTL) لمجتمع Hult Prize في جامعة المنوفية الأهلية.
 
 للعرض: افتح ملف `index.html` في المتصفح — هو بيحوّل تلقائياً إلى `mockup/index.html`.
