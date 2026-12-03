@@ -16,10 +16,11 @@ python -m http.server
 
 ## Note
 
-The repo contains two large files over GitHub's 50 MB recommended file size:
+The repo contains one large file over GitHub's 50 MB recommended file size:
 
 - `mockup/assets/about-video.mp4` (51.91 MB)
-- `EF_Hult_Prize_Site_Preview.zip` (64.87 MB)
+
+The site preview zip (`EF_Hult_Prize_Site_Preview.zip`, 64.87 MB) was removed — it was just a duplicate copy of the site.
 
 ---
 
